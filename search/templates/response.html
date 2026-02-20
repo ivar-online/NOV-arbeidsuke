@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/static/styles.css">
+    <title>Response</title>
+</head>
+
+<body>
+    <a href="/" class="top-right-link">Main Page</a>
+    <a href="/key-search" class="top-right-link">Key Search</a>
+
+    <script>
+        const links = document.querySelectorAll('.top-right-link');
+        links.forEach((link, index) => {
+            link.style.top = `${10 + index * 40}px`; // Spacing links vertically
+        });
+    </script>
+    <h1>Upload Results</h1>
+    
+    
+    <div id="response-container">
+        {% if result.error %}
+            <p>Error: {{ result.error }}</p>
+        {% elif result.message %}
+            <p>{{ result.message }}</p>
+            
+            <!-- Display additional content if provided -->
+            {% if result.content %}
+                <p>{{ result.content }}</p>
+                <ol>
+                    {% for item in result.example_content %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+            {% if result.matching_rows %}
+                <div class="table-responsive">
+                    <table class="dataframe">
+                        <thead>
+                            <tr>
+                                {% for column in result.header %}
+                                    <th>{{ column }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in result.matching_rows %}
+                                <tr>
+                                    {% for cell in row %}
+                                        <td>{{ cell }}</td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+    
+</body>
+</html>

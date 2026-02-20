@@ -1,0 +1,132 @@
+/* General body styling */
+body {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Title styling */
+h1 {
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Form styling */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Textbox styling */
+input[type="text"],
+input[type="file"],
+input[type="submit"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Textbox focus effect */
+input[type="text"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* Placeholder text styling */
+input[type="text"]::placeholder {
+    color: #888;
+    opacity: 0.8;
+}
+
+/* Submit button styling */
+input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: none;
+}
+
+input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Position the link in the top-right corner */
+.top-right-link {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.top-right-link:hover {
+    color: #0056b3;
+}
+
+/* Styles for DataFrame-like table */
+
+/* Responsive container for tables */
+#response-container {
+    overflow-x: auto;
+    margin: 0 auto;
+    width: 100%;
+}
+
+table.dataframe {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+table.dataframe thead {
+    background-color: #f3f3f3;
+}
+
+table.dataframe th,
+table.dataframe td {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+table.dataframe th {
+    font-weight: bold;
+}
+
+table.dataframe tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table.dataframe tbody tr:hover {
+    background-color: #f1f1f1;
+}
